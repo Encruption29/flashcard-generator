@@ -4,8 +4,8 @@ Ubah catatan, rangkuman, PDF teks, atau foto catatan menjadi **flashcard** dan
 **kuis pilihan ganda** otomatis memakai Gemini API. Tujuannya: belajar lebih
 aktif dengan tanya-jawab, bukan cuma membaca ulang.
 
-Status: **v0.1.0** — 170 unit test mock lulus; 1 smoke test live di-skip
-sampai `GEMINI_API_KEY` diisi di `.env`.
+Status: **v0.1.0** — 171 test lulus (170 unit test mock + 1 smoke test live).
+Repo: <https://github.com/Encruption29/flashcard-generator>.
 
 ## Fitur
 

@@ -1,5 +1,9 @@
 # Roadmap — Flashcard Generator
 
+Status: v0.1.0, sudah di-push ke
+[`Encruption29/flashcard-generator`](https://github.com/Encruption29/flashcard-generator)
+(publik, MIT).
+
 Tujuan akhir: CLI `flashcard` yang mengubah catatan jadi flashcard/kuis dalam
 beberapa format, tahan terhadap error API, dan terdokumentasi.
 
@@ -62,14 +66,13 @@ menghasilkan traceback mentah. (tercakup unit test CLI).
 ## Fase 5 — Uji & rilis
 
 - [x] Unit test: parser JSON, renderer md/csv/tsv, validasi schema (mock Gemini).
-- [ ] Satu smoke test manual terdokumentasi (pakai kuota nyata) — menunggu
-      `GEMINI_API_KEY` diisi di `.env`, lalu jalankan
-      `RUN_LIVE_TESTS=1 .venv/bin/pytest -q`.
+- [x] Satu smoke test manual terdokumentasi (pakai kuota nyata) — lulus
+      `RUN_LIVE_TESTS=1 .venv/bin/pytest -q` (171 passed, termasuk live test).
 - [x] README final + contoh output.
 - [x] Tag `v0.1.0`.
 
 **Selesai kalau:** `pytest` hijau dan README bisa diikuti orang lain dari nol.
-Unit test: 170 passed, 1 skipped (live).
+Total: 171 passed (170 mock + 1 live).
 
 ## Push-ready ke GitHub (wajib sebelum push)
 
