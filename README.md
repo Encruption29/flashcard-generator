@@ -4,10 +4,103 @@ Ubah catatan, rangkuman, PDF teks, atau foto catatan menjadi **flashcard** dan
 **kuis pilihan ganda** otomatis memakai Gemini API. Tujuannya: belajar lebih
 aktif dengan tanya-jawab, bukan cuma membaca ulang.
 
-Status: **v0.1.0** — 171 test lulus (170 unit test mock + 1 smoke test live).
+Dua cara pakai:
+
+- **Web (coba online):** <https://flashcard-generator-beige.vercel.app> —
+  tempel catatan atau impor `.txt`/`.md`, balik kartu, kerjakan kuis, lalu
+  salin/unduh ekspor. Gratis, tanpa install.
+- **CLI** — `flashcard` di terminal, dengan API key Gemini milikmu sendiri;
+  mendukung PDF berteks dan foto catatan.
+
+Status: **v0.1.0 CLI + versi web live** (Vite + Tailwind CSS v4 + fungsi
+serverless Vercel). 218 unit test mock lulus + 1 smoke test live (di-skip
+kecuali `RUN_LIVE_TESTS=1`). Detail web ada di bagian [Versi web](#versi-web).
 Repo: <https://github.com/Encruption29/flashcard-generator>.
 
-## Fitur
+## Versi web
+
+Demo produksi: **<https://flashcard-generator-beige.vercel.app>**
+
+Kode web ada di `web/` (frontend), `api/generate.py` (serverless function
+Vercel), dan `src/flashcard/web.py` (validasi, sensor rahasia, rate limit,
+ekspor). Browser memanggil `POST /api/generate`; `GEMINI_API_KEY` hanya dibaca
+di server — tidak pernah dikirim ke browser.
+
+Fitur web:
+
+- Input tempel teks atau impor `.txt`/`.md` (dibaca di browser, tidak
+  diunggah), maksimal 20.000 karakter; 3 contoh siap pakai (Biologi,
+  Informatika, Astronomi).
+- Mode Flashcard, Kuis, atau Keduanya; jumlah 1–20; bahasa `id`/`en`; tag
+  opsional (maks 50 karakter); pilihan model Cepat (Flash Lite) / Lebih teliti
+  (Flash).
+- Hasil langsung bisa dipakai: kartu bisa dibalik, pindah kartu, dan diacak
+  (tombol panah keyboard); kuis 4 opsi dengan umpan balik, penjelasan, skor,
+  dan tombol ulangi.
+- Ekspor Markdown, JSON, CSV, TSV siap Anki; mode Keduanya hanya Markdown dan
+  JSON. Salin atau unduh per format.
+- Pembersihan yang sama dengan CLI: sensor rahasia dan pemotongan catatan ke
+  20.000 karakter. Jika Gemini mengembalikan item lebih sedikit dari yang
+  diminta, halaman memberi catatan.
+- Batas permintaan best-effort per IP (6/menit) dan harian (80/hari) yang
+  disimpan di memori instance serverless. Tidak ada database atau riwayat.
+- PDF dan gambar belum didukung di web — pakai CLI.
+- CSP ketat, font self-hosted (Fraunces, Inter, JetBrains Mono), tanpa CDN,
+  tanpa inline script/style.
+
+### Jalankan lokal
+
+Prasyarat: Python 3.11+ (di mesin ini 3.14), Node.js 20+ (di mesin ini v26,
+ada di `~/node/bin`), dan `.env` berisi `GEMINI_API_KEY` seperti pada bagian
+instalasi CLI.
+
+```bash
+# Build frontend sekali (atau setiap kali kode web berubah)
+export PATH="$HOME/node/bin:$PATH"
+npm --prefix web ci
+npm --prefix web run build
+
+# Jalankan server lokal: static web/dist + API /api/generate
+.venv/bin/python scripts/web_server.py --port 8788
+# buka http://127.0.0.1:8788
+```
+
+Untuk pengembangan UI dengan HMR Vite (proxy `/api` ke 8788):
+
+```bash
+# Terminal 1 — backend/API di port 8788
+.venv/bin/python scripts/web_server.py --port 8788
+
+# Terminal 2 — Vite dev server
+export PATH="$HOME/node/bin:$PATH"
+npm --prefix web run dev
+```
+
+### Deploy ke Vercel
+
+Repo sudah menyertakan `vercel.json` (build frontend ke `web/dist`, fungsi
+`api/generate.py`, header keamanan) dan `.vercelignore` (`.env` tidak ikut
+terunggah).
+
+1. Import repo GitHub ini di Vercel, atau jalankan `npx vercel --prod` dari root
+   repo.
+2. Tambahkan environment variable `GEMINI_API_KEY` di Project Settings →
+   Environment Variables (Production; tambahkan Preview bila perlu). Jangan
+   pernah menaruh key di file yang di-commit.
+3. Deploy. Vercel membangun frontend lewat `npm --prefix web ci && npm --prefix
+   web run build` dan memasang dependensi Python dari `requirements.txt` untuk
+   fungsi `api/generate.py`. Setelah mengubah environment variable di Vercel,
+   deploy ulang agar nilai baru dipakai fungsi.
+
+Catatan: `vercel link` membuat `.env.local` (berisi token OIDC Vercel) di mesin
+lokal; file itu sudah di-gitignore dan di-`.vercelignore`.
+
+Endpoint fungsi: `POST /api/generate` dengan body JSON
+`{"notes": "...", "mode": "flashcard|quiz|both", "count": 8, "lang": "id", "tag": "Biologi", "model": "gemini-3.5-flash-lite"}`.
+Batasan: catatan dipotong ke 20.000 karakter (input mentah maks 50.000),
+body maks 128 KB, `count` 1–20, `tag` maks 50 karakter.
+
+## Fitur CLI
 
 - **Input**: `--text`, stdin (pipa), file `.txt`/`.md`/`.markdown`, PDF berteks,
   atau gambar catatan `.png`/`.jpg`/`.jpeg`/`.webp`.
@@ -160,15 +253,19 @@ spasi pada tag menjadi `_`.
 ## Development & test
 
 ```bash
-# Unit test (mock, tanpa network)
+# Unit test (mock, tanpa network) — termasuk test backend web
 .venv/bin/pytest
+
+# Build frontend
+export PATH="$HOME/node/bin:$PATH"
+npm --prefix web run build
 
 # Smoke test live (memakai kuota; butuh GEMINI_API_KEY di .env)
 RUN_LIVE_TESTS=1 .venv/bin/pytest -q
 ```
 
 Tanpa `RUN_LIVE_TESTS=1`, test live otomatis di-skip dan seluruh test lain tidak
-memanggil network.
+memanggil network. Total: 218 mock test lulus + 1 test live.
 
 ## Lisensi
 

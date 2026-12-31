@@ -1,15 +1,17 @@
 # Roadmap — Flashcard Generator
 
-Status: v0.1.0, sudah di-push ke
+Status: v0.1.0 CLI + **versi web live** di
+<https://flashcard-generator-beige.vercel.app>, sudah di-push ke
 [`Encruption29/flashcard-generator`](https://github.com/Encruption29/flashcard-generator)
 (publik, MIT).
 
 Tujuan akhir: CLI `flashcard` yang mengubah catatan jadi flashcard/kuis dalam
-beberapa format, tahan terhadap error API, dan terdokumentasi.
+beberapa format, tahan terhadap error API, dan terdokumentasi — lalu versi web
+yang bisa dicoba tanpa install.
 
-## Non-goal (untuk versi awal)
+## Non-goal (untuk versi awal CLI)
 
-- Bukan aplikasi web/HP.
+- Bukan aplikasi web/HP. *(Versi web menyusul di Fase 6.)*
 - Tidak ada akun, database, atau cloud sendiri.
 - Tidak menyimpan catatan pengguna di mana pun selain file output yang diminta.
 
@@ -81,3 +83,30 @@ Total: 171 passed (170 mock + 1 live).
 - [x] Contoh input/output di README memakai data fiktif/netral.
 - [x] Unit test lulus tanpa network; live test di-skip kecuali `RUN_LIVE_TESTS=1`.
 - [x] Jalankan checklist di `KEAMANAN-GITHUB.md` (scan API key & riwayat).
+
+## Fase 6 — Versi web (setelah v0.1.0)
+
+- [x] Frontend `web/` (Vite 7 + Tailwind CSS v4 + vanilla JS, font self-hosted
+      Fraunces/Inter/JetBrains Mono) — arah visual meja belajar dengan kartu
+      indeks.
+- [x] Backend web `src/flashcard/web.py`: validasi, sensor rahasia, potong
+      catatan, rate limit best-effort (6/menit per IP, 80/hari), ekspor
+      md/json/csv/tsv memakai renderer CLI.
+- [x] Serverless function `api/generate.py`, server lokal
+      `scripts/web_server.py` (port 8788), `vercel.json`, `.vercelignore`.
+- [x] UI: form catatan (tempel + impor `.txt`/`.md`), 3 contoh, mode
+      flashcard/kuis/keduanya, jumlah 1–20, bahasa, tag, pilihan model; panel
+      hasil dengan kartu interaktif (balik, pindah, acak, keyboard), kuis
+      4 opsi dengan skor, dan ekspor salin/unduh.
+- [x] Aksesibilitas: ARIA tabs, `aria-live`, fokus terkelola, tombol minimal
+      44px, `prefers-reduced-motion`, CSP ketat tanpa inline script/style.
+- [x] `tests/test_web.py` (48 test) — total 218 mock test lulus + 1 live test.
+- [x] Deploy Vercel produksi dengan `GEMINI_API_KEY` di environment server:
+      <https://flashcard-generator-beige.vercel.app> (project Vercel
+      `flashcard-generator`, terhubung ke repo GitHub).
+- [x] Verifikasi live: halaman, API, header keamanan, `.env` 404, `.env.local`
+      404, uji browser desktop/mobile tanpa error console.
+- [x] Update README, ROADMAP, dan dokumen workspace.
+
+**Selesai kalau:** pengguna bisa menempel catatan di situs publik, mendapat
+kartu/kuis, dan mengunduh ekspor tanpa menyentuh terminal. (terverifikasi)

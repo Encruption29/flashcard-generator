@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="id" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Ubah catatan belajar menjadi flashcard dan kuis pilihan ganda dengan Gemini. Gratis, tanpa install, siap diekspor ke Markdown, JSON, CSV, atau TSV untuk Anki."
+    />
+    <meta name="theme-color" content="#f2f0f8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>Flashcard Generator — catatan jadi kartu belajar &amp; kuis</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Lewati ke form catatan</a>
+
+    <header class="border-b border-line/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <a
+          href="#top"
+          class="flex min-h-11 items-center gap-2.5 rounded-md"
+          aria-label="Flashcard Generator — kembali ke atas"
+        >
+          <span class="grid size-8 place-items-center rounded-lg bg-ink" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" focusable="false">
+              <rect x="8" y="5" width="12" height="14" rx="2.5" transform="rotate(7 14 12)" fill="#9d8ddb" />
+              <rect x="4" y="5" width="12" height="14" rx="2.5" fill="#fffdf8" />
+              <path d="M7 9h6" stroke="#5532c8" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M7 12.5h4.5" stroke="#b9b1d6" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M7 15.5h5" stroke="#f7c948" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="font-serif text-lg font-semibold tracking-tight text-ink">Flashcard Generator</span>
+        </a>
+        <nav aria-label="Navigasi utama" class="flex items-center gap-1 sm:gap-3">
+          <a
+            href="#cara-kerja"
+            class="hidden min-h-11 items-center rounded-md px-2 text-sm text-ink-soft transition-colors hover:text-violet-deep sm:inline-flex"
+            >Cara kerja</a
+          >
+          <a
+            href="#faq"
+            class="hidden min-h-11 items-center rounded-md px-2 text-sm text-ink-soft transition-colors hover:text-violet-deep sm:inline-flex"
+            >FAQ</a
+          >
+          <a
+            href="https://github.com/Encruption29/flashcard-generator"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-medium text-ink transition-colors hover:text-violet-deep"
+          >
+            <svg viewBox="0 0 16 16" class="size-4" fill="currentColor" aria-hidden="true" focusable="false">
+              <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+              />
+            </svg>
+            <span>GitHub</span>
+            <span class="sr-only">(membuka tab baru)</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="top" class="relative overflow-hidden">
+        <div
+          class="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-10 pt-12 sm:px-8 sm:pb-14 sm:pt-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12 lg:pt-20"
+        >
+          <div>
+            <p class="eyebrow flex items-center gap-2.5">
+              <span class="hidden h-px w-8 bg-violet sm:inline-block" aria-hidden="true"></span>
+              Alat belajar · gratis · tanpa install
+            </p>
+            <h1
+              class="mt-5 max-w-2xl font-serif text-[2.65rem] leading-[1.03] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4.1rem]"
+            >
+              Catatanmu, jadi <span class="marker">kartu belajar</span> dan kuis.
+            </h1>
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+              Tempel rangkuman materi, lalu dapatkan flashcard tanya–jawab dan kuis pilihan ganda
+              untuk latihan aktif. Balik kartu, kerjakan kuis, lalu unduh dalam format yang kamu
+              butuhkan.
+            </p>
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#workspace" class="btn-primary w-full sm:w-auto">
+                <span>Mulai dari catatanmu</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  class="size-4"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M8 3v10m0 0 4-4m-4 4L4 9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <button type="button" id="hero-example-button" class="btn-secondary w-full sm:w-auto">
+                Coba contoh biologi
+              </button>
+            </div>
+            <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-mute">
+              <li class="flex items-center gap-1.5">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="size-3.5 text-leaf" aria-hidden="true" focusable="false">
+                  <path d="m3.5 8.5 3 3 6-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Flashcard, kuis, atau keduanya
+              </li>
+              <li class="flex items-center gap-1.5">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="size-3.5 text-leaf" aria-hidden="true" focusable="false">
+                  <path d="m3.5 8.5 3 3 6-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Ekspor Markdown, JSON, CSV, TSV Anki
+              </li>
+            </ul>
+          </div>
+
+          <figure class="relative hidden md:block" aria-labelledby="stack-caption">
+            <figcaption id="stack-caption" class="sr-only">
+              Contoh tiga kartu belajar bertumpuk. Kartu depan berisi pertanyaan biologi tentang
+              mitokondria dengan jawaban yang sudah ditampilkan.
+            </figcaption>
+            <div class="card-stack" aria-hidden="true">
+              <div class="stack-card stack-card--back">
+                <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-violet-deep/70">Kartu berikutnya</p>
+                <div class="mt-6 space-y-3">
+                  <span class="block h-2.5 w-3/4 rounded bg-white/60"></span>
+                  <span class="block h-2.5 w-1/2 rounded bg-white/60"></span>
+                </div>
+              </div>
+              <div class="stack-card stack-card--mid">
+                <span class="tag-pill border-[#ecd88e] bg-white/60">Informatika</span>
+                <p class="mt-4 font-serif text-xl leading-snug text-ink/70">
+                  Apa beda HTTP dan HTTPS?
+                </p>
+                <div class="mt-6 space-y-2.5">
+                  <span class="block h-2 w-11/12 rounded bg-ink/10"></span>
+                  <span class="block h-2 w-2/3 rounded bg-ink/10"></span>
+                </div>
+              </div>
+              <div class="stack-card stack-card--front">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="tag-pill">Biologi · Contoh</span>
+                  <span class="font-mono text-[11px] tabular-nums text-ink-mute">Kartu 3 / 8</span>
+                </div>
+                <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute">Pertanyaan</p>
+                <p class="mt-2 font-serif text-[1.45rem] leading-snug text-ink">
+                  Mengapa mitokondria disebut pembangkit energi sel?
+                </p>
+                <div class="mt-5 border-t border-line-soft pt-4">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-violet-deep">Jawaban</p>
+                  <p class="mt-1.5 text-[14.5px] leading-relaxed text-ink-soft">
+                    Karena mitokondria menghasilkan ATP melalui respirasi sel.
+                  </p>
+                </div>
+                <div class="mt-5 flex items-center justify-between gap-3 border-t border-line-soft pt-3">
+                  <span class="font-mono text-[11px] text-ink-mute">Klik kartu untuk melihat jawaban</span>
+                  <span class="grid size-7 place-items-center rounded-full border border-line bg-card-2 text-violet-deep">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" class="size-3.5">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="workspace" class="mx-auto max-w-6xl scroll-mt-4 px-5 pb-16 sm:px-8 sm:pb-20" aria-label="Alat pembuat dek">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:items-start">
+          <form id="deck-form" novalidate class="panel min-w-0 p-4 sm:p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="eyebrow">Langkah 1</p>
+                <h2 class="mt-2 font-serif text-2xl tracking-tight text-ink sm:text-[1.75rem]">
+                  Tempel catatanmu
+                </h2>
+              </div>
+              <button type="button" id="clear-button" class="btn-quiet -mr-1.5 font-mono text-xs">
+                Hapus
+              </button>
+            </div>
+
+            <div
+              id="form-error"
+              role="alert"
+              tabindex="-1"
+              hidden
+              class="mt-4 rounded-lg border border-berry/30 bg-berry-tint px-4 py-3 text-sm text-berry"
+            >
+              <p class="font-semibold">Ada yang perlu dicek.</p>
+              <p id="form-error-text" class="mt-0.5"></p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              <span class="mr-1 font-mono text-[11px] uppercase tracking-wider text-ink-mute">Coba contoh</span>
+              <button type="button" class="example-chip" data-example="biologi">Biologi</button>
+              <button type="button" class="example-chip" data-example="informatika">Informatika</button>
+              <button type="button" class="example-chip" data-example="astronomi">Astronomi</button>
+            </div>
+
+            <div class="mt-4 flex items-baseline justify-between gap-3">
+              <label for="notes" class="text-sm font-medium text-ink">Catatan belajar</label>
+              <span id="char-count" class="font-mono text-xs tabular-nums text-ink-mute">0 / 20.000</span>
+            </div>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="9"
+              aria-describedby="notes-hint notes-error import-message"
+              placeholder="Tempel rangkuman materi di sini… Contoh: Fotosintesis adalah proses tumbuhan mengubah energi cahaya menjadi energi kimia…"
+              class="mt-2 block w-full resize-y rounded-xl border border-line bg-card-2 px-4 py-3 text-base leading-relaxed text-ink placeholder:text-ink-mute transition-colors focus-visible:border-violet focus-visible:bg-card focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet sm:text-[15px]"
+            ></textarea>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <p id="notes-hint" class="text-xs leading-relaxed text-ink-mute">
+                Maksimal 20.000 karakter. Bisa juga ketik manual.
+              </p>
+              <div class="flex items-center gap-1.5">
+                <input
+                  id="notes-file"
+                  type="file"
+                  accept=".txt,.md,.markdown,text/plain,text/markdown"
+                  class="sr-only"
+                />
+                <label for="notes-file" class="btn-quiet px-2 font-mono text-xs">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="size-3.5" aria-hidden="true" focusable="false">
+                    <path d="M8 10V2.5m0 0L5.5 5M8 2.5 10.5 5M3 9.5v2.5A1.5 1.5 0 0 0 4.5 13.5h7A1.5 1.5 0 0 0 13 12V9.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Impor .txt / .md
+                </label>
+              </div>
+            </div>
+            <p id="import-message" class="mt-1.5 text-xs text-ink-mute" role="status" aria-live="polite"></p>
+            <p id="notes-error" class="mt-1.5 text-sm text-berry" hidden></p>
+
+            <fieldset class="mt-5">
+              <legend class="field-label">Mode</legend>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="mode-option">
+                  <input type="radio" name="mode" value="flashcard" checked />
+                  <span>Flashcard</span>
+                </label>
+                <label class="mode-option">
+                  <input type="radio" name="mode" value="quiz" />
+                  <span>Kuis</span>
+                </label>
+                <label class="mode-option">
+                  <input type="radio" name="mode" value="both" />
+                  <span>Keduanya</span>
+                </label>
+              </div>
+              <p id="mode-hint" class="mt-2 text-xs leading-relaxed text-ink-mute">
+                Kartu tanya–jawab untuk hafalan aktif.
+              </p>
+            </fieldset>
+
+            <div class="mt-5">
+              <div class="flex items-center justify-between gap-3">
+                <label for="count" class="field-label mb-0">Jumlah</label>
+                <output
+                  id="count-output"
+                  for="count"
+                  class="rounded-full bg-violet-tint px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-violet-deep"
+                  >8 kartu</output
+                >
+              </div>
+              <input
+                id="count"
+                name="count"
+                type="range"
+                min="1"
+                max="20"
+                step="1"
+                value="8"
+                class="mt-3 w-full"
+              />
+              <div class="flex justify-between font-mono text-[10px] text-ink-mute" aria-hidden="true">
+                <span>1</span>
+                <span>20</span>
+              </div>
+            </div>
+
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="lang" class="field-label">Bahasa isi</label>
+                <select id="lang" name="lang" class="field-input">
+                  <option value="id" selected>Bahasa Indonesia</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <div>
+                <label for="model" class="field-label">Model</label>
+                <select id="model" name="model" class="field-input">
+                  <option value="gemini-3.5-flash-lite" selected>Cepat — Flash Lite</option>
+                  <option value="gemini-3.8-flash">Lebih teliti — Flash</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label for="tag" class="field-label">
+                Tag default <span class="font-normal text-ink-mute">(opsional)</span>
+              </label>
+              <input
+                id="tag"
+                name="tag"
+                type="text"
+                maxlength="50"
+                autocomplete="off"
+                placeholder="mis. Biologi Bab 3…"
+                class="field-input"
+              />
+            </div>
+
+            <div class="mt-4 rounded-xl border border-line-soft bg-violet-tint/45 px-3.5 py-3">
+              <p class="flex items-start gap-2 text-xs leading-relaxed text-ink-soft">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" class="mt-0.5 size-4 shrink-0 text-violet" aria-hidden="true" focusable="false">
+                  <rect x="4" y="9" width="12" height="8" rx="2" />
+                  <path d="M7 9V6.5a3 3 0 0 1 6 0V9" />
+                </svg>
+                <span>
+                  Pola token, password, dan API key disensor otomatis sebelum dikirim ke Gemini.
+                  Situs demo memakai kuota gratis — jangan tempel data pribadi, rahasia, atau materi
+                  yang belum boleh dibagikan.
+                </span>
+              </p>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <button type="submit" id="submit-button" class="btn-primary w-full sm:w-auto">
+                <span id="submit-spinner" class="spinner" hidden aria-hidden="true"></span>
+                <span>Buat dek</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" class="size-4" aria-hidden="true" focusable="false">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <span class="hidden font-mono text-[11px] text-ink-mute sm:inline-flex sm:items-center sm:gap-1.5">
+                <kbd class="rounded border border-line bg-card px-1.5 py-0.5">Ctrl</kbd>
+                <span aria-hidden="true">+</span>
+                <kbd class="rounded border border-line bg-card px-1.5 py-0.5">Enter</kbd>
+              </span>
+            </div>
+          </form>
+
+          <section id="result-panel" aria-label="Hasil dek" class="panel min-h-[30rem] min-w-0 p-4 sm:p-6">
+            <div id="result-empty">
+              <p class="eyebrow text-ink-mute">Hasil</p>
+              <h2 class="mt-3 font-serif text-2xl tracking-tight text-ink sm:text-[1.75rem]">
+                Dek belajarmu muncul di sini.
+              </h2>
+              <p class="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+                Setelah catatan diproses, kamu bisa langsung belajar dari kartunya, mengerjakan kuis,
+                lalu mengekspor file.
+              </p>
+              <ol class="mt-6 divide-y divide-line-soft border-y border-line-soft">
+                <li class="flex gap-4 py-4">
+                  <span class="mt-0.5 font-mono text-xs text-violet">01</span>
+                  <div>
+                    <h3 class="font-serif text-lg leading-snug text-ink">Kartu belajar</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-ink-soft">
+                      Balik kartu untuk melihat jawaban, pindah dengan tombol atau panah keyboard.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex gap-4 py-4">
+                  <span class="mt-0.5 font-mono text-xs text-violet">02</span>
+                  <div>
+                    <h3 class="font-serif text-lg leading-snug text-ink">Latihan kuis</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-ink-soft">
+                      Pilih satu dari empat opsi, langsung lihat benar-salah, penjelasan, dan skor.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex gap-4 py-4">
+                  <span class="mt-0.5 font-mono text-xs text-violet">03</span>
+                  <div>
+                    <h3 class="font-serif text-lg leading-snug text-ink">Ekspor &amp; unduh</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-ink-soft">
+                      Salin atau unduh Markdown, JSON, CSV, atau TSV tanpa header untuk impor Anki.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+              <p class="mt-5 font-mono text-[11px] leading-relaxed text-ink-mute">
+                Hasil muncul di sini setelah kamu menekan “Buat dek”.
+              </p>
+            </div>
+
+            <div id="result-loading" hidden role="status">
+              <p class="eyebrow">Sedang disusun</p>
+              <h2 class="mt-3 font-serif text-2xl tracking-tight text-ink sm:text-[1.75rem]">
+                Menyusun kartu dari catatanmu…
+              </h2>
+              <p class="mt-2 text-sm text-ink-soft">Biasanya selesai dalam beberapa detik.</p>
+              <div class="mt-6" aria-hidden="true">
+                <div class="flex gap-3">
+                  <div class="h-3 w-24 animate-pulse rounded bg-line motion-reduce:animate-none"></div>
+                  <div class="h-3 w-20 animate-pulse rounded bg-line-soft motion-reduce:animate-none"></div>
+                </div>
+                <div class="mt-5 flex gap-4 border-b border-line-soft pb-3">
+                  <div class="h-4 w-24 animate-pulse rounded bg-line motion-reduce:animate-none"></div>
+                  <div class="h-4 w-20 animate-pulse rounded bg-line-soft motion-reduce:animate-none"></div>
+                </div>
+                <div class="mt-5 rounded-2xl border border-line-soft bg-card-2 p-6">
+                  <div class="h-5 w-24 animate-pulse rounded-full bg-marker-tint motion-reduce:animate-none"></div>
+                  <div class="mt-6 h-6 w-4/5 animate-pulse rounded bg-line motion-reduce:animate-none"></div>
+                  <div class="mt-3 h-6 w-3/5 animate-pulse rounded bg-line-soft motion-reduce:animate-none"></div>
+                  <div class="mt-8 h-3 w-full animate-pulse rounded bg-line-soft motion-reduce:animate-none"></div>
+                  <div class="mt-2 h-3 w-11/12 animate-pulse rounded bg-line-soft motion-reduce:animate-none"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="result-content" hidden>
+              <div>
+                <p class="eyebrow">Selesai</p>
+                <h2
+                  id="result-heading"
+                  tabindex="-1"
+                  class="mt-2 font-serif text-2xl tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet sm:text-[1.75rem]"
+                >
+                  Dek belajar siap
+                </h2>
+                <div
+                  id="result-meta"
+                  class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] leading-relaxed text-ink-mute"
+                  hidden
+                >
+                  <span class="inline-block size-1.5 rounded-full bg-leaf" aria-hidden="true"></span>
+                  <span id="result-meta-text"></span>
+                </div>
+                <p
+                  id="shortfall-note"
+                  hidden
+                  class="mt-3 rounded-lg border border-amber/30 bg-amber-tint px-3 py-2 text-xs leading-relaxed text-amber"
+                ></p>
+                <p id="result-status" class="mt-2 min-h-4 font-mono text-xs text-violet-deep" role="status" aria-live="polite"></p>
+              </div>
+
+              <div
+                role="tablist"
+                aria-label="Tampilan hasil"
+                class="mt-2 flex flex-wrap items-center gap-1 border-b border-line"
+              >
+                <button
+                  type="button"
+                  id="tab-cards"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-cards"
+                  class="tab-button"
+                >
+                  Kartu belajar <span id="cards-count" class="tab-count hidden sm:inline-flex" hidden></span>
+                </button>
+                <button
+                  type="button"
+                  id="tab-quiz"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-quiz"
+                  tabindex="-1"
+                  class="tab-button"
+                >
+                  Latihan kuis <span id="quiz-count" class="tab-count hidden sm:inline-flex" hidden></span>
+                </button>
+                <button
+                  type="button"
+                  id="tab-export"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-export"
+                  tabindex="-1"
+                  class="tab-button"
+                >
+                  Ekspor &amp; unduh
+                </button>
+              </div>
+
+              <section id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" class="mt-5">
+                <div class="flex items-center justify-between gap-3">
+                  <p class="font-mono text-xs tabular-nums text-ink-soft">
+                    Kartu <span id="card-position">1</span> / <span id="card-total">8</span>
+                  </p>
+                  <button type="button" id="shuffle-cards" class="btn-secondary font-mono text-xs">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="size-3.5" aria-hidden="true" focusable="false">
+                      <path d="M2 5h2.5c2.5 0 3.5 6 6 6H14m0 0-2-2m2 2-2 2M2 11h2.5c.9 0 1.6-.7 2.2-1.6M14 5h-3.5c-.9 0-1.6.7-2.2 1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Acak</span>
+                  </button>
+                </div>
+                <progress id="card-progress" class="study-progress mt-3" value="1" max="8" aria-label="Kemajuan kartu"></progress>
+
+                <button
+                  type="button"
+                  id="card-flip"
+                  class="flashcard mt-4"
+                  aria-describedby="card-shortcut"
+                >
+                  <span id="card-tag" class="tag-pill"></span>
+                  <span class="mt-5 block font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute">Pertanyaan</span>
+                  <span id="card-front" class="mt-2 block font-serif text-[1.55rem] leading-snug text-ink break-words sm:text-[1.85rem]"></span>
+                  <span id="card-answer" class="flashcard-answer mt-5 block border-t border-line-soft pt-4" hidden>
+                    <span class="block font-mono text-[11px] uppercase tracking-[0.14em] text-violet-deep">Jawaban</span>
+                    <span id="card-back" class="mt-1.5 block text-[15px] leading-relaxed text-ink-soft break-words sm:text-base"></span>
+                  </span>
+                  <span id="card-hint" class="mt-6 block font-mono text-[11px] text-ink-mute">
+                    Klik kartu untuk melihat jawaban
+                  </span>
+                </button>
+
+                <div class="mt-4 flex items-center justify-between gap-2">
+                  <button type="button" id="card-prev" class="btn-secondary">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" class="size-3.5" aria-hidden="true" focusable="false">
+                      <path d="M13 8H3m0 0 4-4m-4 4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Sebelumnya</span>
+                  </button>
+                  <span id="card-shortcut" class="hidden items-center gap-1.5 font-mono text-[10px] text-ink-mute lg:inline-flex">
+                    <kbd class="rounded border border-line bg-card-2 px-1.5 py-0.5">←</kbd>
+                    <kbd class="rounded border border-line bg-card-2 px-1.5 py-0.5">→</kbd>
+                    pindah
+                  </span>
+                  <button type="button" id="card-next" class="btn-secondary">
+                    <span>Berikutnya</span>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" class="size-3.5" aria-hidden="true" focusable="false">
+                      <path d="M3 8h10m0 0-4-4m4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+                <p id="card-announce" class="sr-only" role="status" aria-live="polite"></p>
+              </section>
+
+              <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" class="mt-5" hidden>
+                <div class="flex items-center justify-between gap-3">
+                  <p class="font-mono text-xs tabular-nums text-ink-soft">
+                    Soal <span id="quiz-position">1</span> / <span id="quiz-total">8</span>
+                  </p>
+                  <p class="font-mono text-xs tabular-nums text-ink-soft">
+                    Skor <span id="quiz-score" class="font-semibold text-violet-deep">0</span>
+                  </p>
+                </div>
+                <progress id="quiz-progress" class="study-progress mt-3" value="0" max="8" aria-label="Kemajuan kuis"></progress>
+
+                <div id="quiz-body" class="mt-5">
+                  <h3
+                    id="quiz-question"
+                    tabindex="-1"
+                    class="font-serif text-xl leading-snug text-ink break-words focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet sm:text-2xl"
+                  ></h3>
+                  <div id="quiz-options" class="mt-4 grid gap-2.5" role="group" aria-labelledby="quiz-question"></div>
+                  <div id="quiz-feedback" class="mt-4 rounded-xl border p-4" hidden>
+                    <p id="quiz-feedback-title" class="text-sm font-semibold"></p>
+                    <p id="quiz-feedback-answer" class="mt-1 text-sm leading-relaxed text-ink-soft"></p>
+                    <p id="quiz-explanation" class="mt-2 text-sm leading-relaxed text-ink-soft"></p>
+                  </div>
+                  <div class="mt-5 flex justify-end">
+                    <button type="button" id="quiz-next" class="btn-primary" hidden>
+                      <span id="quiz-next-label">Soal berikutnya</span>
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" class="size-4" aria-hidden="true" focusable="false">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="quiz-summary" class="mt-5 rounded-2xl border border-line bg-card-2 p-5 sm:p-6" hidden>
+                  <p class="eyebrow">Selesai</p>
+                  <h3
+                    id="quiz-summary-title"
+                    tabindex="-1"
+                    class="mt-2 font-serif text-2xl leading-snug tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet"
+                  ></h3>
+                  <p id="quiz-summary-text" class="mt-2 text-sm leading-relaxed text-ink-soft"></p>
+                  <button type="button" id="quiz-restart" class="btn-secondary mt-5">
+                    <span>Ulangi kuis</span>
+                  </button>
+                </div>
+                <p id="quiz-live" class="sr-only" role="status" aria-live="polite"></p>
+              </section>
+
+              <section id="panel-export" role="tabpanel" aria-labelledby="tab-export" class="mt-5" hidden>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div id="format-group" role="group" aria-label="Format ekspor" class="flex flex-wrap gap-2">
+                    <button type="button" class="format-chip" data-format="md" aria-pressed="true">.md</button>
+                    <button type="button" class="format-chip" data-format="json" aria-pressed="false">.json</button>
+                    <button type="button" class="format-chip" data-format="csv" aria-pressed="false">.csv</button>
+                    <button type="button" class="format-chip" data-format="tsv" aria-pressed="false">.tsv</button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="copy-export" class="btn-secondary">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="size-3.5" aria-hidden="true" focusable="false">
+                        <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
+                        <path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2" />
+                      </svg>
+                      <span>Salin</span>
+                    </button>
+                    <button type="button" id="download-export" class="btn-secondary">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="size-3.5" aria-hidden="true" focusable="false">
+                        <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span id="download-label">Unduh .md</span>
+                    </button>
+                  </div>
+                </div>
+                <p id="export-note" class="mt-3 text-xs leading-relaxed text-ink-mute"></p>
+                <pre
+                  id="export-preview"
+                  tabindex="0"
+                  aria-label="Pratinjau file ekspor"
+                  class="mt-3 max-h-[26rem] overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line bg-card-2 p-4 font-mono text-[12.5px] leading-relaxed text-ink"
+                ><code id="export-code"></code></pre>
+              </section>
+            </div>
+
+            <div id="result-error" hidden>
+              <p class="eyebrow text-berry">Belum berhasil</p>
+              <h2
+                id="result-error-title"
+                tabindex="-1"
+                class="mt-3 font-serif text-2xl tracking-tight text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet sm:text-[1.75rem]"
+              >
+                Permintaan belum bisa diproses.
+              </h2>
+              <p id="result-error-message" class="mt-3 max-w-md text-sm leading-relaxed text-ink-soft"></p>
+              <p class="mt-2 max-w-md text-sm leading-relaxed text-ink-mute">
+                Catatanmu masih ada di form, jadi kamu tidak perlu menempel ulang.
+              </p>
+              <button type="button" id="retry-button" class="btn-secondary mt-5">
+                <span>Coba lagi</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="cara-kerja" class="border-t border-line bg-card/55">
+        <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Cara kerja</p>
+            <h2 class="mt-3 font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
+              Dari catatan ke latihan, tiga langkah.
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+              Tidak perlu menyusun kartu satu per satu. Tempel materi yang sudah kamu pahami, lalu
+              biarkan Gemini mengubahnya jadi bahan latihan.
+            </p>
+          </div>
+
+          <ol class="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-10">
+            <li class="border-t-2 border-violet/25 pt-5">
+              <span class="font-mono text-xs text-violet">01</span>
+              <h3 class="mt-3 font-serif text-xl leading-snug text-ink">Tempel atau impor catatan</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                Pakai teks rangkuman, atau muat file <span class="font-mono text-xs">.txt</span> /
+                <span class="font-mono text-xs">.md</span> dari perangkatmu. File dibaca di browser,
+                bukan diunggah.
+              </p>
+            </li>
+            <li class="border-t-2 border-violet/25 pt-5">
+              <span class="font-mono text-xs text-violet">02</span>
+              <h3 class="mt-3 font-serif text-xl leading-snug text-ink">Disensor, lalu disusun</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                Pola rahasia umum disamarkan lebih dulu. Gemini membaca catatan dan menyusun
+                pertanyaan, jawaban, atau soal pilihan ganda sesuai mode dan jumlah yang diminta.
+              </p>
+            </li>
+            <li class="border-t-2 border-violet/25 pt-5">
+              <span class="font-mono text-xs text-violet">03</span>
+              <h3 class="mt-3 font-serif text-xl leading-snug text-ink">Latih, lalu ekspor</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+                Balik kartu atau kerjakan kuis langsung di halaman ini. Setelah itu salin atau unduh
+                dek dalam Markdown, JSON, CSV, atau TSV siap Anki.
+              </p>
+            </li>
+          </ol>
+
+          <div class="mt-10 grid gap-3 sm:grid-cols-4">
+            <div class="rounded-xl border border-line bg-card px-4 py-3">
+              <p class="font-mono text-xs font-semibold text-violet-deep">.md</p>
+              <p class="mt-1 text-xs leading-relaxed text-ink-soft">Markdown untuk dibaca, dicetak, atau ditempel ke catatan.</p>
+            </div>
+            <div class="rounded-xl border border-line bg-card px-4 py-3">
+              <p class="font-mono text-xs font-semibold text-violet-deep">.json</p>
+              <p class="mt-1 text-xs leading-relaxed text-ink-soft">Objek rapi untuk diolah aplikasi lain atau flashcard kustom.</p>
+            </div>
+            <div class="rounded-xl border border-line bg-card px-4 py-3">
+              <p class="font-mono text-xs font-semibold text-violet-deep">.csv</p>
+              <p class="mt-1 text-xs leading-relaxed text-ink-soft">Tabel untuk spreadsheet dan impor massal.</p>
+            </div>
+            <div class="rounded-xl border border-line bg-card px-4 py-3">
+              <p class="font-mono text-xs font-semibold text-violet-deep">.tsv</p>
+              <p class="mt-1 text-xs leading-relaxed text-ink-soft">Tanpa header, siap diimpor ke Anki (mode Flashcard).</p>
+            </div>
+          </div>
+
+          <div
+            class="mt-10 grid gap-4 rounded-2xl bg-ink p-5 text-card sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8 sm:p-7"
+          >
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-marker">Butuh PDF atau foto catatan?</p>
+              <h3 class="mt-2 font-serif text-2xl leading-snug">Versi CLI menerima file lebih banyak.</h3>
+              <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#d7d2e8]">
+                Jalankan di terminal dengan API key Gemini milikmu sendiri untuk membaca PDF berteks,
+                gambar catatan <span class="font-mono text-xs">.png</span>/<span class="font-mono text-xs">.jpg</span>/<span class="font-mono text-xs">.webp</span>,
+                hingga 50 item per permintaan. Cocok kalau ingin menghindari batas demo.
+              </p>
+            </div>
+            <a
+              href="https://github.com/Encruption29/flashcard-generator#readme"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border border-card/25 bg-card/10 px-4 text-sm font-medium text-card transition-colors hover:bg-card/20"
+            >
+              <span>Baca panduan CLI</span>
+              <span class="sr-only">(membuka tab baru)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2 class="mt-3 font-serif text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
+              Pertanyaan yang sering muncul.
+            </h2>
+            <p class="mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
+              Masih ada yang mengganjal? Buka issue di
+              <a
+                href="https://github.com/Encruption29/flashcard-generator/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-block py-1 font-medium text-violet-deep underline decoration-violet/40 underline-offset-2 hover:decoration-violet"
+                >GitHub<span class="sr-only"> (membuka tab baru)</span></a
+              >.
+            </p>
+          </div>
+
+          <div class="divide-y divide-line border-y border-line">
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Apakah catatan saya disimpan?
+                <span class="faq-plus font-mono text-lg leading-none text-violet" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Tidak. Situs ini tidak punya database atau riwayat permintaan. Teks hanya dikirim ke
+                Gemini API untuk diproses, lalu hasilnya dikembalikan ke browsermu. Karena memakai
+                Gemini API free tier, Google dapat memakai input untuk meningkatkan produknya — jadi
+                jangan pernah menempel data pribadi, rahasia, atau materi ujian yang belum boleh
+                dibagikan. Sensor otomatis membantu, tetapi bukan jaminan mutlak.
+              </div>
+            </details>
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Kenapa ada batas permintaan?
+                <span class="faq-plus font-mono text-lg leading-none text-violet" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Situs demo memakai kuota gratis Gemini milik proyek, jadi ada batas per jaringan
+                (6 permintaan per menit) dan batas harian. Kalau kena limit, tunggu sebentar atau
+                jalankan versi CLI dengan API key kamu sendiri.
+              </div>
+            </details>
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Mode mana yang sebaiknya dipilih?
+                <span class="faq-plus font-mono text-lg leading-none text-violet" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                <span class="font-medium text-ink">Flashcard</span> cocok untuk hafalan aktif dan
+                latihan cepat. <span class="font-medium text-ink">Kuis</span> memberi soal pilihan
+                ganda empat opsi lengkap dengan kunci dan penjelasan. Mode
+                <span class="font-medium text-ink">Keduanya</span> membuat dua jenis sekaligus, dengan
+                jumlah masing-masing sebesar yang kamu pilih.
+              </div>
+            </details>
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Format apa saja yang bisa diunduh?
+                <span class="faq-plus font-mono text-lg leading-none text-violet" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Markdown (<span class="font-mono text-xs">.md</span>), JSON
+                (<span class="font-mono text-xs">.json</span>), CSV
+                (<span class="font-mono text-xs">.csv</span>), dan TSV
+                (<span class="font-mono text-xs">.tsv</span>). TSV flashcard ditulis tanpa header
+                (<span class="font-mono text-xs">front&lt;TAB&gt;back&lt;TAB&gt;tag</span>) agar
+                langsung bisa diimpor ke Anki. Mode Keduanya hanya mendukung Markdown dan JSON.
+              </div>
+            </details>
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Bisa membuat dek dari PDF atau foto catatan?
+                <span class="faq-plus font-mono text-lg leading-none text-violet" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Di web belum. Halaman ini menerima teks tempelan dan file
+                <span class="font-mono text-xs">.txt</span>/<span class="font-mono text-xs">.md</span>.
+                Untuk PDF berteks dan gambar catatan
+                (<span class="font-mono text-xs">.png</span>, <span class="font-mono text-xs">.jpg</span>,
+                <span class="font-mono text-xs">.webp</span>), gunakan versi CLI di repo yang sama.
+              </div>
+            </details>
+            <details class="faq-item group py-4">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-[15px] font-medium text-ink">
+                Apakah API key terlihat di browser?
+                <span class="faq-plus font-mono text-lg leading-none text-violet" aria-hidden="true">+</span>
+              </summary>
+              <div class="pb-2 pr-8 text-sm leading-relaxed text-ink-soft">
+                Tidak. Permintaan dikirim ke endpoint server milik situs ini, dan API key Gemini hanya
+                disimpan sebagai environment variable di server. Browser tidak pernah menerima key
+                tersebut. Model Cepat memakai Gemini Flash Lite, sedangkan model Lebih teliti memakai
+                Gemini Flash.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="mx-auto max-w-6xl px-5 pb-10 text-sm text-berry sm:px-8">
+          Aktifkan JavaScript untuk memakai form ini. Versi CLI tersedia di repo GitHub
+          Encruption29/flashcard-generator.
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p class="text-sm text-ink-mute">
+          Dibuat oleh Raihan Andriyas Prama · MIT License ·
+          <a
+            href="https://github.com/Encruption29/flashcard-generator"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block py-1 text-ink-soft underline decoration-line underline-offset-2 hover:text-violet-deep"
+            >GitHub<span class="sr-only"> (membuka tab baru)</span></a
+          >
+        </p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute">flashcard-generator · web + CLI</p>
+      </div>
+    </footer>
+  </body>
+</html>
